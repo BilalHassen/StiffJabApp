@@ -1,0 +1,90 @@
+/**
+ * Prisma Schema File (schema.prisma)
+ * 
+ * This is the SOURCE OF TRUTH for your database structure.
+ * It defines:
+ * - What database system you're using (PostgreSQL, MySQL, etc.)
+ * - What tables/collections exist
+ * - What columns/fields each table has
+ * - Relationships between tables
+ * - Data types and constraints
+ * 
+ * How it works:
+ * 1. You define your models here
+ * 2. Run: npx prisma db push (creates tables in database)
+ * 3. Run: npx prisma generate (creates Prisma Client code)
+ * 4. Use Prisma Client in your app to query the database
+ */
+
+/**
+ * Generator Block
+ * 
+ * Tells Prisma HOW to generate the client code that you'll use in your app.
+ * The generated client provides type-safe database queries.
+ */
+generator client {
+  // Generate JavaScript/TypeScript client (not Python, Go, etc.)
+  provider = "prisma-client-js"
+  
+  // Optional: Where to output generated files
+  // If not specified, goes to node_modules/@prisma/client
+}
+
+/**
+ * Datasource Block
+ * 
+ * Defines WHICH database to connect to and HOW to connect.
+ */
+datasource db {
+  // Type of database: postgresql, mysql, sqlite, mongodb, etc.
+  provider  = "postgresql"
+  
+  // Connection string from environment variable
+  // This should match what's in your .env file
+  // Prisma reads this to know where your database is located
+  url       = env("DATABASE_URL")
+  
+  // Optional: Direct connection URL (for migrations with connection pooling)
+  // Uncomment if using Supabase or similar services that pool connections:
+  // directUrl = env("DIRECT_URL")
+}
+
+/**
+ * Model Block - Defines a Database Table
+ * 
+ * Each "model" becomes a table in your PostgreSQL database.
+ * Each field becomes a column.
+ * 
+ * Example: This User model creates a table called "User" with columns: id, email, name, createdAt
+ */
+model User {
+  /**
+   * @id - This field is the Primary Key (unique identifier for each row)
+   * @default(cuid()) - Auto-generates a unique ID when creating a new user
+   *                   cuid() creates cryptographically unique IDs like: "clx123abc..."
+   */
+  id        String   @id @default(cuid())
+  
+  /**
+   * @unique - Ensures no two users can have the same email address
+   *          Prisma will enforce this constraint in the database
+   */
+  email     String   @unique
+  
+  /**
+   * String? - The "?" means this field is OPTIONAL (can be null)
+   *          Without "?", the field is REQUIRED
+   */
+  name      String?
+  
+  /**
+   * @default(now()) - Automatically sets this to the current timestamp
+   *                  when a new user is created
+   *                  No need to manually set this in your code
+   */
+  createdAt DateTime @default(now())
+  
+  // You can add more fields here, for example:
+  // updatedAt DateTime @updatedAt  // Auto-updates when record changes
+  // age      Int?                  // Optional integer field
+}
